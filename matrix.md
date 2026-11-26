@@ -2,21 +2,10 @@
 
 November 23, 2026
 
-This export follows the conversation in order. The opening notebook questions are available as history excerpts only, so their replies are marked unavailable. Spoken punctuation is lightly normalized. The chart is represented by its exact coordinates, and the matrices are included as Markdown math.
-
-## Notebook alternatives
-
-**Dan:** Is there something like a Python notebook for other languages? Like JS or Java?
-
-*The assistant’s reply is unavailable in the conversation context.*
-
-**Dan:** Where do I get Observable?
-
-*The assistant’s reply is unavailable in the conversation context.*
 
 ## Cartesian and homogeneous coordinates
 
-**Dan:** What is Cartesian mean?
+**Dan:** What does Cartesian mean?
 
 **Assistant:** Cartesian means “related to René Descartes.” Most often today it points to his *coordinate system*—the x-y grid you plot points on. Sometimes people also use it in philosophy, like Cartesian doubt. But in math or programming, it’s almost always the coordinate grid.
 
@@ -61,18 +50,6 @@ This export follows the conversation in order. The opening notebook questions ar
 \begin{bmatrix}9\\4\\1\end{bmatrix}
 ```
 
-$$
-\begin{bmatrix}1&0&3\\0&1&0\\0&0&1\end{bmatrix}
-\begin{bmatrix}6\\4\\1\end{bmatrix}
-=
-\begin{bmatrix}
-1\cdot6+0\cdot4+3\cdot1\\
-0\cdot6+1\cdot4+0\cdot1\\
-0\cdot6+0\cdot4+1\cdot1
-\end{bmatrix}
-=
-\begin{bmatrix}9\\4\\1\end{bmatrix}
-$$
 
 **Dan:** Is it always a 3 by 3 matrix in computer graphics?
 
@@ -93,6 +70,39 @@ $$
 **Dan:** Okay, let’s put two points on a graph and start, um, multiplying them by a matrices to see them moving around.
 
 **Assistant:** Let’s keep (6, 4) and add (2, 1). First apply “double x, keep y.” Then apply “add three to x.” Each matrix acts on both points. The second uses the first’s output.
+
+<iframe src="two-points-two-transformations.html" title="Two points, two transformations"></iframe>
+
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two points, two transformations</title>
+<style>
+body {font: 16px system-ui; max-width: 52rem; margin: 2rem auto; padding: 0 1rem}
+svg {width: 100%; height: auto} path {stroke: #ccd4df} text {text-anchor:middle; font-size:14px}
+circle:focus, circle:hover {stroke:#182338;stroke-width:3;outline:none}
+#tip {min-height:1.5em;font-weight:600}
+</style>
+<h1>Two points, two transformations</h1>
+<p>Follow each row from left to right. Hover over a point or use Tab to read its coordinates.</p>
+<p><b style="color:#1764a0">Start</b> · <b style="color:#8542a6">Double x</b> · <b style="color:#a74714">Add 3 to x</b></p>
+<svg viewBox="0 0 760 315" role="group" aria-label="Interactive Cartesian scatter plot">
+<path d="M65 55V255"/><text x="65" y="277">0</text><path d="M105 55V255"/><text x="105" y="277">1</text><path d="M145 55V255"/><text x="145" y="277">2</text><path d="M185 55V255"/><text x="185" y="277">3</text><path d="M225 55V255"/><text x="225" y="277">4</text><path d="M265 55V255"/><text x="265" y="277">5</text><path d="M305 55V255"/><text x="305" y="277">6</text><path d="M345 55V255"/><text x="345" y="277">7</text><path d="M385 55V255"/><text x="385" y="277">8</text><path d="M425 55V255"/><text x="425" y="277">9</text><path d="M465 55V255"/><text x="465" y="277">10</text><path d="M505 55V255"/><text x="505" y="277">11</text><path d="M545 55V255"/><text x="545" y="277">12</text><path d="M585 55V255"/><text x="585" y="277">13</text><path d="M625 55V255"/><text x="625" y="277">14</text><path d="M665 55V255"/><text x="665" y="277">15</text><path d="M705 55V255"/><text x="705" y="277">16</text><path d="M65 255H705"/><text x="40" y="260">0</text><path d="M65 215H705"/><text x="40" y="220">1</text><path d="M65 175H705"/><text x="40" y="180">2</text><path d="M65 135H705"/><text x="40" y="140">3</text><path d="M65 95H705"/><text x="40" y="100">4</text><path d="M65 55H705"/><text x="40" y="60">5</text><text x="385" y="306">x</text><text x="16" y="155">y</text><circle tabindex="0" aria-label="A · Start · (6, 4)" cx="305" cy="95" r="8" fill="#1764a0"><title>A · Start · (6, 4)</title></circle>
+<circle tabindex="0" aria-label="A · Double x · (12, 4)" cx="545" cy="95" r="8" fill="#8542a6"><title>A · Double x · (12, 4)</title></circle>
+<circle tabindex="0" aria-label="A · Add 3 to x · (15, 4)" cx="665" cy="95" r="8" fill="#a74714"><title>A · Add 3 to x · (15, 4)</title></circle>
+<circle tabindex="0" aria-label="B · Start · (2, 1)" cx="145" cy="215" r="8" fill="#1764a0"><title>B · Start · (2, 1)</title></circle>
+<circle tabindex="0" aria-label="B · Double x · (4, 1)" cx="225" cy="215" r="8" fill="#8542a6"><title>B · Double x · (4, 1)</title></circle>
+<circle tabindex="0" aria-label="B · Add 3 to x · (7, 1)" cx="345" cy="215" r="8" fill="#a74714"><title>B · Add 3 to x · (7, 1)</title></circle>
+
+</svg>
+<p id="tip" role="status"></p>
+<script>
+const tip = document.querySelector('#tip');
+for (const point of document.querySelectorAll('circle')) {
+  const show = () => { tip.textContent = point.getAttribute('aria-label'); };
+  point.addEventListener('pointerenter', show);
+  point.addEventListener('focus', show);
+}
+</script></html>
 
 | Point | Start | Double x | Add 3 to x |
 | --- | --- | --- | --- |

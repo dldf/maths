@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two points, two transformations</title>
+  <style>
+    :root {
+      --start-color: #1764a0;
+      --double-x-color: #8542a6;
+      --add-three-color: #a74714;
+      --grid-color: #ccd4df;
+      --point-highlight-color: #182338;
+    }
+
+    body {
+      font: 16px system-ui;
+      max-width: 52rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    svg { width: 100%; height: auto; }
+    svg path { stroke: var(--grid-color); }
+    svg text { text-anchor: middle; font-size: 14px; }
+
+    .start { color: var(--start-color); }
+    .double-x { color: var(--double-x-color); }
+    .add-three { color: var(--add-three-color); }
+    svg circle { fill: currentColor; }
+
+    svg circle:focus,
+    svg circle:hover {
+      stroke: var(--point-highlight-color);
+      stroke-width: 3;
+      outline: none;
+    }
+
+    #tip { min-height: 1.5em; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Two points, two transformations</h1>
+  <p>Follow each row from left to right. Hover over a point or use Tab to read its coordinates.</p>
+  <p>
+    <b class="start">Start</b> ·
+    <b class="double-x">Double x</b> ·
+    <b class="add-three">Add 3 to x</b>
+  </p>
+
+  <svg viewBox="0 0 760 315" role="group" aria-label="Interactive Cartesian scatter plot">
+    <path d="
+      M65 55V255 M105 55V255 M145 55V255 M185 55V255 M225 55V255
+      M265 55V255 M305 55V255 M345 55V255 M385 55V255 M425 55V255
+      M465 55V255 M505 55V255 M545 55V255 M585 55V255 M625 55V255
+      M665 55V255 M705 55V255
+      M65 255H705 M65 215H705 M65 175H705
+      M65 135H705 M65 95H705 M65 55H705
+    "/>
+
+    <text x="65" y="277">0</text>
+    <text x="105" y="277">1</text>
+    <text x="145" y="277">2</text>
+    <text x="185" y="277">3</text>
+    <text x="225" y="277">4</text>
+    <text x="265" y="277">5</text>
+    <text x="305" y="277">6</text>
+    <text x="345" y="277">7</text>
+    <text x="385" y="277">8</text>
+    <text x="425" y="277">9</text>
+    <text x="465" y="277">10</text>
+    <text x="505" y="277">11</text>
+    <text x="545" y="277">12</text>
+    <text x="585" y="277">13</text>
+    <text x="625" y="277">14</text>
+    <text x="665" y="277">15</text>
+    <text x="705" y="277">16</text>
+
+    <text x="40" y="260">0</text>
+    <text x="40" y="220">1</text>
+    <text x="40" y="180">2</text>
+    <text x="40" y="140">3</text>
+    <text x="40" y="100">4</text>
+    <text x="40" y="60">5</text>
+    <text x="385" y="306">x</text>
+    <text x="16" y="155">y</text>
+
+    <circle class="start" tabindex="0" aria-label="A · Start · (6, 4)" cx="305" cy="95" r="8">
+      <title>A · Start · (6, 4)</title>
+    </circle>
+    <circle class="double-x" tabindex="0" aria-label="A · Double x · (12, 4)" cx="545" cy="95" r="8">
+      <title>A · Double x · (12, 4)</title>
+    </circle>
+    <circle class="add-three" tabindex="0" aria-label="A · Add 3 to x · (15, 4)" cx="665" cy="95" r="8">
+      <title>A · Add 3 to x · (15, 4)</title>
+    </circle>
+    <circle class="start" tabindex="0" aria-label="B · Start · (2, 1)" cx="145" cy="215" r="8">
+      <title>B · Start · (2, 1)</title>
+    </circle>
+    <circle class="double-x" tabindex="0" aria-label="B · Double x · (4, 1)" cx="225" cy="215" r="8">
+      <title>B · Double x · (4, 1)</title>
+    </circle>
+    <circle class="add-three" tabindex="0" aria-label="B · Add 3 to x · (7, 1)" cx="345" cy="215" r="8">
+      <title>B · Add 3 to x · (7, 1)</title>
+    </circle>
+  </svg>
+
+  <p id="tip" role="status"></p>
+
+  <script>
+    const tip = document.querySelector("#tip");
+    const points = document.querySelectorAll("svg circle");
+
+    function updateTip() {
+      const point = document.querySelector("svg circle:hover")
+        ?? document.querySelector("svg circle:focus");
+      tip.textContent = point?.getAttribute("aria-label") ?? "";
+    }
+
+    for (const point of points) {
+      point.addEventListener("pointerenter", updateTip);
+      point.addEventListener("pointerleave", updateTip);
+      point.addEventListener("focus", updateTip);
+      point.addEventListener("blur", updateTip);
+    }
+  </script>
+</body>
+</html>
