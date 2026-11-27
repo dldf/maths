@@ -95,13 +95,21 @@ A detail belongs in a footnote.[^detail]
 
 
 > [!NOTE]
+
 > [!TIP]
+
 > [!IMPORTANT]
+
 > [!WARNING]
+
 > [!CAUTION]
 
 [!NOTE]
+
 [!TIP]
+
 [!IMPORTANT]
+
 [!WARNING]
+
 [!CAUTION]
