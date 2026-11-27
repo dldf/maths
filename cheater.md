@@ -2,11 +2,16 @@
 
 ## With lots of Markdown symbols
 
-### Basics
+### Typography
+*italic*\
+**bold**\
+***both***\
+~~Strikethrough~~\
+&copy; &amp; &times; &mdash; &ndash; &hyphen; 
 
-First paragraph.
+### Structure
 
-Second paragraph.
+A paragraph.
 
 This line ends with a hard break.\
 This line starts directly below it.
@@ -15,24 +20,25 @@ This line starts directly below it.
 >
 > > and a nested quotation.
 
-- A list
-- list item
+- A list item
 - nested list
   - like
   - this
 
-1. ordered
-1. list
+1. ordered list
 1. like this
     1. nested
-    1. like so
-        - and so
-          - and so
-
-Horizontal rule
+    1. like this
 
 ---
-Like that
+
+
+[Read the math notes](matrix.md)
+
+[Go to installation](#LaTeX)
+
+![Scatter plot showing two points moving right](chart.png)
+
 
 ### Code
 
@@ -54,19 +60,17 @@ x = 'hi'
 alert(x)
 ```
 
-### Type
-*italic*\
-**bold**\
-***both***\
-&copy; Character &amp; Entities
+
 
 ### LaTeX
 Inline math: $x^2 + y^2 = r^2$
 
+Block math
 $$
 A = \pi r^2
 $$
 
+Mermaid diagram
 ```mermaid
 flowchart TD
   A[Input] --> B[Transform]
@@ -80,3 +84,24 @@ A detail belongs in a footnote.[^detail]
 
 > [!TIP]
 > Save one example for later.
+
+- [x] Done
+- [ ] Still to do
+
+| Name | Centered | Amount |
+| :--- | :------: | -----: |
+| A    | Yes      |      3 |
+| B    | No       |      7 |
+
+
+> [!NOTE]
+> [!TIP]
+> [!IMPORTANT]
+> [!WARNING]
+> [!CAUTION]
+
+[!NOTE]
+[!TIP]
+[!IMPORTANT]
+[!WARNING]
+[!CAUTION]
