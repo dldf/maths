@@ -6,8 +6,8 @@
 *italic*\
 **bold**\
 ***both***\
-~~Strikethrough~~\
-&copy; &amp; &times; &mdash; &ndash; &hyphen; 
+~~strikeout~~\
+&copy; &amp; &times; &mdash; &ndash; &hyphen;
 
 ### Structure
 
@@ -29,6 +29,19 @@ This line starts directly below it.
 1. like this
     1. nested
     1. like this
+
+
+| Name | Centered | Amount |
+| :--- | :------: | -----: |
+| A    | Yes      |      3 |
+| B    | No       |      7 |
+
+Table : This will be a caption when Pandoc converts to HTML
+
+|Column 1|Col 2|3|
+|--|--|--|
+|row|data|data|
+|row 2|more data|more|
 
 ---
 
@@ -78,6 +91,8 @@ flowchart TD
 ```
 
 ## GitHub Markdown
+==mark==, H~2~O, x^2^
+
 A detail belongs in a footnote.[^detail]
 
 [^detail]: The extra detail.
@@ -87,12 +102,6 @@ A detail belongs in a footnote.[^detail]
 
 - [x] Done
 - [ ] Still to do
-
-| Name | Centered | Amount |
-| :--- | :------: | -----: |
-| A    | Yes      |      3 |
-| B    | No       |      7 |
-
 
 > [!NOTE]
 > text
@@ -109,12 +118,4 @@ A detail belongs in a footnote.[^detail]
 > [!CAUTION]
 > text
 
-[!NOTE]
-> text
-
-> [!TODO]
-> text
-
-> [!BUG]
-> text
 
