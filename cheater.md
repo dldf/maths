@@ -94,22 +94,22 @@ A detail belongs in a footnote.[^detail]
 | B    | No       |      7 |
 
 
-> [!NOTE]
+> [!NOTE] text
 
-> [!TIP]
+> [!TIP] text
 
-> [!IMPORTANT]
+> [!IMPORTANT] text
 
-> [!WARNING]
+> [!WARNING] text
 
-> [!CAUTION]
+> [!CAUTION] text
 
-[!NOTE]
+[!NOTE] text
 
-[!TIP]
+[!TIP] text
 
-[!IMPORTANT]
+[!IMPORTANT] text
 
-[!WARNING]
+[!WARNING] text
 
-[!CAUTION]
+[!CAUTION] text
