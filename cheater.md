@@ -1,6 +1,6 @@
 # Cheat Sheet
 
-## With lots of Markdown symbols
+## Basics
 
 ### Typography
 *italic*\
@@ -9,6 +9,15 @@
 ~~strikeout~~\
 &copy; &amp; &times; &mdash; &ndash; &hyphen;
 
+### Links, Images
+[Another file](matrix.md)
+
+[Jump around in this doc](#structure)
+
+[New York Times website]()
+
+![An image](mountain.png)
+
 ### Structure
 
 A paragraph.
@@ -16,19 +25,19 @@ A paragraph.
 This line ends with a hard break.\
 This line starts directly below it.
 
-> A quotation.
+> A block quote.
 >
-> > and a nested quotation.
+> > and nested quotation.
 
-- A list item
+- Unordered list
 - nested list
   - like
   - this
 
 1. ordered list
-1. like this
-    1. nested
-    1. like this
+1. nested
+    1. like
+    1. this
 
 
 | Name | Centered | Amount |
@@ -43,14 +52,11 @@ Table : This will be a caption when Pandoc converts to HTML
 |row|data|data|
 |row 2|more data|more|
 
+
+Horizontal lines
+***
 ---
 
-
-[Read the math notes](matrix.md)
-
-[Go to installation](#LaTeX)
-
-![Scatter plot showing two points moving right](chart.png)
 
 
 ### Code
@@ -88,10 +94,13 @@ Mermaid diagram
 flowchart TD
   A[Input] --> B[Transform]
   B --> C[Output]
+  A[Input] --> C[Output] 
 ```
 
+- [x] Done
+- [ ] Still to do
+
 ## GitHub Markdown
-==mark==, H~2~O, x^2^
 
 A detail belongs in a footnote.[^detail]
 
@@ -99,9 +108,6 @@ A detail belongs in a footnote.[^detail]
 
 > [!TIP]
 > Save one example for later.
-
-- [x] Done
-- [ ] Still to do
 
 > [!NOTE]
 > text
@@ -117,5 +123,8 @@ A detail belongs in a footnote.[^detail]
 
 > [!CAUTION]
 > text
+
+## Pandoc Markdown
+
 
 
