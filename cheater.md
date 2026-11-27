@@ -112,12 +112,9 @@ A detail belongs in a footnote.[^detail]
 [!NOTE]
 > text
 
-[!TIP]
+> [!TODO]
 > text
 
-[!TODO]
-> text
-
-[!BUG]
+> [!BUG]
 > text
 
